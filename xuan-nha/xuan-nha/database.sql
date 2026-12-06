@@ -82,3 +82,44 @@ INSERT INTO THIETBI_IMEI (SoIMEI, MaSP, TrangThai) VALUES
 ('864512098765401', 'SP03', N'Sẵn sàng bán'),
 ('869012345678901', 'SP04', N'Sẵn sàng bán');
 GO
+-- ==========================================
+-- PHẦN TRUY VẤN THỰC HÀNH NGHIỆP VỤ (BÀI 6)
+-- ==========================================
+
+-- 1. Xem danh sách điện thoại đang sẵn sàng bán kèm số IMEI
+SELECT 
+    imei.SoIMEI,
+    sp.MaSP,
+    sp.TenSP,
+    sp.HangSX,
+    sp.GiaBan,
+    imei.TrangThai,
+    imei.NgayNhap
+FROM THIETBI_IMEI imei
+JOIN SANPHAM sp ON imei.MaSP = sp.MaSP
+WHERE imei.TrangThai = N'Sẵn sàng bán';
+
+-- 2. Tra cứu thông tin mua hàng và hạn bảo hành theo số IMEI
+SELECT 
+    imei.SoIMEI,
+    sp.TenSP,
+    kh.HoTen AS TenKhachHang,
+    kh.SoDienThoai,
+    dh.MaDH,
+    dh.NgayLap AS NgayMua,
+    sp.ThoiHanBaoHanhThang,
+    DATEADD(MONTH, sp.ThoiHanBaoHanhThang, dh.NgayLap) AS NgayHetHanBaoHanh
+FROM CHITIET_DONHANG ct
+JOIN DONHANG dh ON ct.MaDH = dh.MaDH
+JOIN KHACHHANG kh ON dh.MaKH = kh.MaKH
+JOIN THIETBI_IMEI imei ON ct.SoIMEI = imei.SoIMEI
+JOIN SANPHAM sp ON imei.MaSP = sp.MaSP
+WHERE imei.SoIMEI = '356789012345601';
+
+-- 3. Thống kê tổng doanh thu, tổng giá vốn và lợi nhuận
+SELECT 
+    COUNT(MaDH) AS TongSoDonHang,
+    ISNULL(SUM(TongTien), 0) AS TongDoanhThu,
+    ISNULL(SUM(TongGiaVon), 0) AS TongGiaVon,
+    ISNULL(SUM(LoiNhuan), 0) AS TongLoiNhuan
+FROM DONHANG;
