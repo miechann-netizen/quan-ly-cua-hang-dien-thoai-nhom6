@@ -3,620 +3,1239 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Phone Store - Hệ thống bán lẻ điện thoại chính hãng</title>
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <title>PHONE STORE - Quản lý Cửa hàng Điện thoại (Nhóm 6)</title>
   <style>
+    :root {
+      --primary: #b91c1c;
+      --primary-dark: #991b1b;
+      --accent-green: #16a34a;
+      --accent-green-dark: #15803d;
+      --bg: #f3f4f6;
+      --card: #ffffff;
+      --text: #111827;
+      --muted: #6b7280;
+      --border: #d1d5db;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
     body {
-      background: #f1f5f9;
-      font-family: Roboto, Helvetica, Arial, sans-serif;
+      font-family: "Segoe UI", Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
     }
-    .navbar-cps {
-      background-color: #d70018;
-      padding: 8px 0;
-    }
-    .navbar-cps .navbar-brand {
+
+    .topbar {
+      background-color: var(--primary);
       color: #ffffff;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.14);
+    }
+
+    .brand-title {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      font-weight: 500;
+      background: rgba(255, 255, 255, 0.16);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .nav-tabs {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 7px 14px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .tab-btn:hover { background: rgba(255, 255, 255, 0.26); }
+    .tab-btn.active { background: #ffffff; color: var(--primary); border-color: #ffffff; }
+
+    .reset-btn {
+      background: #7f1d1d;
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 7px 13px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .reset-btn:hover { background: #651414; }
+
+    .container {
+      max-width: 1280px;
+      margin: 18px auto;
+      padding: 0 16px 32px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .stat-card {
+      background: var(--card);
+      border: 1px solid #e5e7eb;
+      border-radius: 10px;
+      padding: 14px 16px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    }
+
+    .stat-label {
+      font-size: 12px;
       font-weight: 700;
-      font-size: 1.45rem;
+      color: var(--muted);
       text-transform: uppercase;
+      margin-bottom: 4px;
     }
-    .navbar-cps .btn-group .btn {
-      color: #ffffff;
-      border-color: rgba(255, 255, 255, 0.35);
-      background: transparent;
-      font-size: 0.85rem;
+
+    .stat-value { font-size: 20px; font-weight: 800; color: var(--text); }
+    .stat-value.red { color: var(--primary); }
+    .stat-value.green { color: var(--accent-green); }
+
+    .pos-layout {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 18px;
+      align-items: start;
     }
-    .navbar-cps .btn-group .btn:hover,
-    .navbar-cps .btn-group .btn.active {
-      background-color: #ffffff;
-      color: #d70018;
-      font-weight: 700;
+
+    .card {
+      background: var(--card);
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+      margin-bottom: 18px;
     }
-    .card-box {
-      border: none;
-      border-radius: 8px;
-      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
-      margin-top: 16px;
-    }
+
     .card-title {
-      color: #d70018;
-      font-weight: 700;
-      font-size: 1.15rem;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--primary);
       text-transform: uppercase;
+      letter-spacing: 0.4px;
+      margin-bottom: 14px;
     }
-    .text-primary { color: #d70018 !important; }
-    .btn-primary {
-      background-color: #d70018;
-      border-color: #d70018;
-      border-radius: 4px;
+
+    .imei-entry-row { display: flex; gap: 10px; margin-bottom: 12px; }
+
+    .input-control, .select-control {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      font-size: 14px;
+      color: var(--text);
+      background: #ffffff;
     }
-    .btn-primary:hover {
-      background-color: #b00013;
-      border-color: #b00013;
+
+    .input-control:focus, .select-control:focus { outline: none; border-color: var(--primary); }
+
+    .btn-red {
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 7px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
     }
-    .btn-success {
-      background-color: #28a745;
-      border-color: #28a745;
-      border-radius: 4px;
+
+    .btn-red:hover { background: var(--primary-dark); }
+
+    .quick-imei-bar {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 14px;
+      font-size: 12.5px;
+      color: var(--muted);
     }
-    .btn-success:hover { background-color: #218838; }
-    .badge.bg-primary { background-color: #d70018 !important; }
-    .imei-badge { font-family: 'Courier New', Courier, monospace; }
-    .table th { font-size: 0.88rem; background-color: #f8f9fa; }
-    .table td { font-size: 0.88rem; }
-    .form-control:focus, .form-select:focus {
-      border-color: #d70018;
-      box-shadow: 0 0 0 0.2rem rgba(215, 0, 24, 0.2);
+
+    .chip-imei {
+      background: #e5e7eb;
+      color: #1f2937;
+      border: none;
+      padding: 4px 9px;
+      border-radius: 5px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
     }
-    @media print {
-      .no-print, .navbar-cps { display: none !important; }
-      body { background: #ffffff; }
-      .card-box { box-shadow: none; margin-top: 0; }
+
+    .chip-imei:hover { background: #d1d5db; }
+
+    .filter-row {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .alert-box {
+      padding: 10px 14px;
+      border-radius: 7px;
+      font-size: 13.5px;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .alert-success { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+    .alert-error { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+    .alert-info { background: #eff6ff; color: #1e40af; border: 1px solid #bfdbfe; }
+
+    .sub-heading {
+      font-size: 13px;
+      font-weight: 800;
+      color: #374151;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+      letter-spacing: 0.3px;
+    }
+
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+
+    th {
+      text-align: left;
+      padding: 9px 10px;
+      border-bottom: 2px solid #e5e7eb;
+      color: #4b5563;
+      font-weight: 700;
+      font-size: 12.5px;
+      white-space: nowrap;
+    }
+
+    td { padding: 10px 10px; border-bottom: 1px solid #f3f4f6; vertical-align: middle; }
+    .price-text { color: var(--primary); font-weight: 700; white-space: nowrap; }
+
+    .btn-choose {
+      background: #ffffff;
+      color: #2563eb;
+      border: 1px solid #93c5fd;
+      padding: 5px 11px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-choose:hover { background: #eff6ff; }
+    .btn-choose:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11.5px; font-weight: 700; }
+    .badge-brand { background: #f3f4f6; color: #374151; margin-left: 6px; }
+    .badge-ready { background: #dcfce7; color: #166534; }
+    .badge-sold { background: #fee2e2; color: #991b1b; }
+    .badge-warranty { background: #fef3c7; color: #92400e; }
+
+    .form-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+    .field-label { display: block; font-size: 12.5px; font-weight: 700; color: #374151; margin-bottom: 5px; }
+
+    .cart-box {
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      background: #fafafa;
+      min-height: 48px;
+    }
+
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 0;
+      border-bottom: 1px dashed #e5e7eb;
+      font-size: 13px;
+    }
+
+    .cart-item:last-child { border-bottom: none; }
+
+    .btn-remove {
+      background: transparent;
+      color: #dc2626;
+      border: 1px solid #fca5a5;
+      border-radius: 5px;
+      padding: 2px 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .total-row { display: flex; justify-content: space-between; align-items: center; margin: 14px 0; padding-top: 8px; }
+    .total-label { font-size: 14px; font-weight: 800; color: #111827; text-transform: uppercase; }
+    .total-amount { font-size: 22px; font-weight: 800; color: var(--primary); }
+
+    .btn-checkout {
+      width: 100%;
+      background: var(--accent-green);
+      color: #ffffff;
+      border: none;
+      padding: 13px 16px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      cursor: pointer;
+    }
+
+    .btn-checkout:hover { background: var(--accent-green-dark); }
+
+    .invoice-box {
+      margin-top: 16px;
+      border: 1px solid #e5e7eb;
+      background: #f9fafb;
+      border-radius: 8px;
+      padding: 14px;
+    }
+
+    .invoice-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+    .invoice-title { font-size: 13px; font-weight: 800; color: #1f2937; text-transform: uppercase; }
+
+    .btn-print {
+      background: #ffffff;
+      color: #2563eb;
+      border: 1px solid #93c5fd;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-print:hover { background: #eff6ff; }
+    .invoice-line { font-size: 13px; color: #374151; margin-bottom: 4px; }
+    .invoice-total { color: var(--primary); font-weight: 800; }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+    .form-grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 12px; }
+
+    @media (max-width: 960px) {
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .pos-layout { grid-template-columns: 1fr; }
+      .form-grid-4 { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 600px) {
+      .stats-grid, .form-grid-2, .form-grid-4, .filter-row { grid-template-columns: 1fr; }
+      .imei-entry-row { flex-direction: column; }
     }
   </style>
 </head>
 <body>
-  <nav class="navbar navbar-expand-lg navbar-dark navbar-cps">
-    <div class="container-fluid px-4">
-      <a class="navbar-brand" href="#">Phone Store</a>
-      <div class="d-flex flex-wrap align-items-center gap-2 ms-auto">
-        <div class="btn-group" role="group">
-          <button id="btn-pos" type="button" class="btn btn-outline-light active" onclick="switchTab('pos')">Bán hàng POS</button>
-          <button id="btn-stock" type="button" class="btn btn-outline-light" onclick="switchTab('stock')">Kho VÀ IMEI</button>
-          <button id="btn-warranty" type="button" class="btn btn-outline-light" onclick="switchTab('warranty')">Bảo hành</button>
-          <button id="btn-report" type="button" class="btn btn-outline-light" onclick="switchTab('report')">Báo cáo</button>
-        </div>
-        <button type="button" class="btn btn-sm btn-outline-light" onclick="resetDemoData()">Đặt lại dữ liệu mẫu</button>
-      </div>
+  <header class="topbar">
+    <div class="brand-title">
+      <span>PHONE STORE</span>
+      <span class="brand-sub">Nhóm 6 - Quản lý Bán hàng và IMEI</span>
     </div>
-  </nav>
 
-  <div class="container pb-5">
-    <!-- TAB 1: POS -->
-    <div id="tab-pos" class="row g-4">
-      <div class="col-lg-7">
-        <div class="card card-box p-4">
-          <h5 class="card-title mb-3">Quét Barcode / Nhập 15 số IMEI</h5>
-          <div class="input-group mb-2">
-            <input id="imeiInput" type="text" class="form-control form-control-lg" placeholder="VD: 356789012345001" onkeydown="if(event.key==='Enter') addImeiToCart()" />
-            <button class="btn btn-primary px-4" onclick="addImeiToCart()">+ Thêm máy</button>
-          </div>
-          <div class="small text-muted mb-3">
-            Bấm nhanh IMEI mẫu:
-            <span class="badge bg-secondary imei-badge" style="cursor:pointer" onclick="quickFill('356789012345001')">356789012345001</span>
-            <span class="badge bg-secondary imei-badge ms-1" style="cursor:pointer" onclick="quickFill('356789012345002')">356789012345002</span>
-            <span class="badge bg-secondary imei-badge ms-1" style="cursor:pointer" onclick="quickFill('356789012345003')">356789012345003</span>
-            <span class="badge bg-secondary imei-badge ms-1" style="cursor:pointer" onclick="quickFill('356789012345004')">356789012345004</span>
-          </div>
+    <nav class="nav-tabs">
+      <button type="button" class="tab-btn active" data-tab="pos">Bán hàng POS</button>
+      <button type="button" class="tab-btn" data-tab="inventory">Kho và IMEI</button>
+      <button type="button" class="tab-btn" data-tab="warranty">Bảo hành</button>
+      <button type="button" class="tab-btn" data-tab="report">Báo cáo</button>
+      <button type="button" class="tab-btn" data-tab="staff">Nhân viên</button>
+      <button type="button" class="reset-btn" id="btnResetData">Đặt lại dữ liệu mẫu</button>
+    </nav>
+  </header>
 
-          <div class="row g-2 mb-3">
-            <div class="col-sm-8">
-              <input id="posFilterInput" type="text" class="form-control form-control-sm" placeholder="Lọc nhanh theo tên máy hoặc IMEI..." oninput="renderAvailableList()" />
-            </div>
-            <div class="col-sm-4">
-              <select id="posBrandFilter" class="form-select form-select-sm" onchange="renderAvailableList()">
-                <option value="ALL">Tất cả hãng</option>
-                <option value="iPhone">iPhone</option>
-                <option value="Samsung">Samsung</option>
-                <option value="Xiaomi">Xiaomi</option>
-                <option value="OPPO">OPPO</option>
-              </select>
-            </div>
-          </div>
-
-          <div id="posAlert"></div>
-          <h6 class="fw-bold mt-2 text-uppercase">Danh sách máy sẵn sàng bán</h6>
-          <div class="table-responsive" style="max-height: 420px; overflow-y: auto;">
-            <table class="table table-hover table-sm align-middle">
-              <thead class="table-light sticky-top">
-                <tr><th>IMEI</th><th>Sản phẩm</th><th>Giá bán</th><th>BH</th><th></th></tr>
-              </thead>
-              <tbody id="availableList"></tbody>
-            </table>
-          </div>
-        </div>
+  <main class="container">
+    <section class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-label">Máy sẵn sàng bán</div>
+        <div class="stat-value" id="statAvailable">0</div>
       </div>
+      <div class="stat-card">
+        <div class="stat-label">Đơn hàng đã bán</div>
+        <div class="stat-value" id="statOrders">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Tổng doanh thu</div>
+        <div class="stat-value red" id="statRevenue">0 đ</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Lợi nhuận ước tính</div>
+        <div class="stat-value green" id="statProfit">0 đ</div>
+      </div>
+    </section>
 
-      <div class="col-lg-5">
-        <div class="card card-box p-4">
-          <h5 class="card-title mb-3">Giỏ hàng VÀ Thanh toán</h5>
-          <div class="row g-2 mb-3">
-            <div class="col-6">
-              <label class="form-label small fw-semibold">SĐT Khách hàng</label>
-              <input id="custPhone" type="text" class="form-control" placeholder="0905123456" />
-            </div>
-            <div class="col-6">
-              <label class="form-label small fw-semibold">Tên Khách hàng</label>
-              <input id="custName" type="text" class="form-control" placeholder="Nguyễn Văn A" />
-            </div>
+    <section id="tab-pos" class="tab-panel active">
+      <div class="pos-layout">
+        <div class="card">
+          <div class="card-title">Quét barcode / Nhập 15 số IMEI</div>
+
+          <div class="imei-entry-row">
+            <input type="text" id="posImeiInput" class="input-control" placeholder="VD: 356789012345001" />
+            <button type="button" class="btn-red" id="btnAddImeiToCart">+ Thêm máy</button>
           </div>
 
-          <ul id="cartItems" class="list-group mb-3"></ul>
-
-          <div class="mb-3">
-            <label class="form-label small fw-semibold">Giảm giá / Chiết khấu (VNĐ)</label>
-            <input id="discountInput" type="number" class="form-control" value="0" min="0" step="10000" onchange="renderCart()" />
+          <div class="quick-imei-bar">
+            <span>Bấm nhanh IMEI mẫu:</span>
+            <button type="button" class="chip-imei" data-quick-imei="356789012345001">356789012345001 (iPhone 18 Pro Max)</button>
+            <button type="button" class="chip-imei" data-quick-imei="356789012345002">356789012345002 (iPhone 18 Pro)</button>
+            <button type="button" class="chip-imei" data-quick-imei="356789012345003">356789012345003 (iPhone 18)</button>
+            <button type="button" class="chip-imei" data-quick-imei="356789012345004">356789012345004 (Galaxy S26 Ultra)</button>
           </div>
 
-          <div class="mb-3">
-            <label class="form-label small fw-semibold">Phương thức thanh toán</label>
-            <select id="payMethod" class="form-select" onchange="renderCart()">
-              <option value="VietQR">Chuyển khoản VietQR động</option>
-              <option value="TienMat">Tiền mặt tại quầy</option>
+          <div class="filter-row">
+            <input type="text" id="posSearchInput" class="input-control" placeholder="Lọc nhanh theo tên máy hoặc IMEI..." />
+            <select id="posBrandFilter" class="select-control">
+              <option value="ALL">Tất cả hãng</option>
+              <option value="Apple">Apple</option>
+              <option value="Samsung">Samsung</option>
+              <option value="Xiaomi">Xiaomi</option>
+              <option value="OPPO">OPPO</option>
             </select>
           </div>
 
-          <div class="d-flex justify-content-between fs-5 fw-bold mb-3">
-            <span>TỔNG THANH TOÁN:</span>
-            <span id="totalDisplay" class="text-danger">0 đ</span>
+          <div id="posAlertBox" class="alert-box alert-success">
+            Hệ thống sẵn sàng bán hàng theo số IMEI và kích hoạt bảo hành điện tử.
           </div>
 
-          <div id="qrBox" class="text-center p-3 border rounded bg-light mb-3 d-none">
-            <div class="small fw-semibold mb-2">Quét mã VietQR động (MB Bank - 0123456789)</div>
-            <img id="qrImg" src="" alt="VietQR" class="img-fluid rounded" style="max-height:220px;" />
+          <div class="sub-heading">Danh sách máy sẵn sàng bán</div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>IMEI</th>
+                  <th>Sản phẩm</th>
+                  <th>Giá bán</th>
+                  <th>BH</th>
+                  <th>Thao tác</th>
+                </tr>
+              </thead>
+              <tbody id="posAvailableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Giỏ hàng và thanh toán</div>
+
+          <div class="form-grid-2">
+            <div>
+              <label class="field-label" for="customerPhone">SĐT Khách hàng</label>
+              <input type="text" id="customerPhone" class="input-control" placeholder="0905123456" />
+            </div>
+            <div>
+              <label class="field-label" for="customerName">Tên Khách hàng</label>
+              <input type="text" id="customerName" class="input-control" placeholder="Nguyễn Văn A" />
+            </div>
           </div>
 
-          <button class="btn btn-success w-100 py-2 fw-bold text-uppercase" onclick="checkoutOrder()">
-            XÁC NHẬN THANH TOÁN VÀ KÍCH HOẠT BH
+          <div class="form-grid-2">
+            <div>
+              <label class="field-label" for="staffSelect">Nhân viên phụ trách</label>
+              <select id="staffSelect" class="select-control"></select>
+            </div>
+            <div>
+              <label class="field-label" for="discountInput">Giảm giá / Chiết khấu (VNĐ)</label>
+              <input type="number" id="discountInput" class="input-control" value="0" min="0" step="10000" />
+            </div>
+          </div>
+
+          <label class="field-label">Thiết bị đang chọn</label>
+          <div class="cart-box" id="cartItemsBox"></div>
+
+          <div>
+            <label class="field-label" for="paymentMethod">Phương thức thanh toán</label>
+            <select id="paymentMethod" class="select-control">
+              <option value="Tiền mặt tại quầy">Tiền mặt tại quầy</option>
+              <option value="Chuyển khoản ngân hàng">Chuyển khoản ngân hàng</option>
+              <option value="Quẹt thẻ POS">Quẹt thẻ POS</option>
+              <option value="Trả góp">Trả góp</option>
+            </select>
+          </div>
+
+          <div class="total-row">
+            <span class="total-label">Tổng thanh toán:</span>
+            <span class="total-amount" id="cartTotalDisplay">0 đ</span>
+          </div>
+
+          <button type="button" class="btn-checkout" id="btnCheckout">
+            Xác nhận thanh toán và kích hoạt BH
           </button>
 
-          <div id="lastReceiptBox" class="mt-3 d-none border rounded p-3 bg-light small"></div>
-        </div>
-      </div>
-    </div>
-
-    <!-- TAB 2: KHO VÀ IMEI -->
-    <div id="tab-stock" class="card card-box p-4 d-none">
-      <h5 class="card-title mb-3">Nhập thêm mã IMEI mới vào kho</h5>
-      <div class="row g-2 mb-4">
-        <div class="col-md-5">
-          <select id="newProdSelect" class="form-select"></select>
-        </div>
-        <div class="col-md-4">
-          <input id="newImeiInput" type="text" class="form-control" placeholder="Nhập mã IMEI 15 số (VD: 356789012345999)" />
-        </div>
-        <div class="col-md-3">
-          <button class="btn btn-primary w-100 text-uppercase" onclick="addNewImei()">Lưu vào kho</button>
-        </div>
-      </div>
-
-      <h6 class="fw-bold text-uppercase mb-2">Thêm dòng sản phẩm mới vào danh mục</h6>
-      <div class="row g-2 mb-4 p-3 border rounded bg-light">
-        <div class="col-md-4">
-          <input id="catNameInput" type="text" class="form-control form-control-sm" placeholder="Tên sản phẩm (VD: iPhone 16 128GB)" />
-        </div>
-        <div class="col-md-3">
-          <input id="catCostInput" type="number" class="form-control form-control-sm" placeholder="Giá vốn (VNĐ)" min="0" />
-        </div>
-        <div class="col-md-3">
-          <input id="catPriceInput" type="number" class="form-control form-control-sm" placeholder="Giá bán (VNĐ)" min="0" />
-        </div>
-        <div class="col-md-2 d-flex gap-1">
-          <input id="catMonthsInput" type="number" class="form-control form-control-sm" value="12" min="1" max="36" title="Số tháng bảo hành" />
-          <button type="button" class="btn btn-sm btn-dark text-nowrap" onclick="addProductCatalog()">+ Lưu dòng</button>
-        </div>
-      </div>
-
-      <div class="table-responsive">
-        <table class="table table-bordered align-middle">
-          <thead class="table-light">
-            <tr><th>Mã IMEI</th><th>Sản phẩm</th><th>Giá bán</th><th>Trạng thái</th><th>Hạn bảo hành</th></tr>
-          </thead>
-          <tbody id="allImeiList"></tbody>
-        </table>
-      </div>
-    </div>
-
-    <!-- TAB 3: BẢO HÀNH -->
-    <div id="tab-warranty" class="card card-box p-4 d-none">
-      <h5 class="card-title mb-3">Tra cứu VÀ Tiếp nhận Bảo hành điện tử</h5>
-      <div class="input-group mb-3" style="max-width:560px;">
-        <input id="searchWarrantyInput" type="text" class="form-control" placeholder="Nhập 15 số IMEI hoặc tên/SĐT khách hàng..." onkeydown="if(event.key==='Enter') searchWarranty()" />
-        <button class="btn btn-primary text-uppercase" onclick="searchWarranty()">Tra cứu</button>
-        <button class="btn btn-outline-secondary" onclick="showAllSoldWarranty()">Xem máy đã bán</button>
-      </div>
-      <div id="warrantyResult"></div>
-    </div>
-
-    <!-- TAB 4: BÁO CÁO -->
-    <div id="tab-report" class="card card-box p-4 d-none">
-      <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
-        <h5 class="card-title m-0">Báo cáo Doanh thu – Giá vốn – Lợi nhuận thuần</h5>
-        <button type="button" class="btn btn-sm btn-outline-dark no-print" onclick="window.print()">In báo cáo</button>
-      </div>
-      <div class="row g-3 mb-4 text-center">
-        <div class="col-md-4">
-          <div class="p-3 rounded bg-light border">
-            <div class="small fw-semibold text-muted text-uppercase">DOANH THU</div>
-            <div id="repRevenue" class="fs-4 fw-bold text-primary">0 đ</div>
-          </div>
-        </div>
-        <div class="col-md-4">
-          <div class="p-3 rounded bg-light border">
-            <div class="small fw-semibold text-muted text-uppercase">GIÁ VỐN NHẬP</div>
-            <div id="repCost" class="fs-4 fw-bold text-warning-emphasis">0 đ</div>
-          </div>
-        </div>
-        <div class="col-md-4">
-          <div class="p-3 rounded bg-light border">
-            <div class="small fw-semibold text-muted text-uppercase">LỢI NHUẬN THUẦN</div>
-            <div id="repProfit" class="fs-4 fw-bold text-success">0 đ</div>
+          <div class="invoice-box" id="invoiceBox">
+            <div class="invoice-header">
+              <span class="invoice-title" id="invCode">Hóa đơn bán hàng — Chưa có đơn mới</span>
+              <button type="button" class="btn-print" id="btnPrintInvoice">In phiếu</button>
+            </div>
+            <div class="invoice-line" id="invCustomer">Khách hàng: Chưa chọn</div>
+            <div class="invoice-line" id="invStaff">Nhân viên: Chưa chọn</div>
+            <div class="invoice-line" id="invDevices">Thiết bị: Chưa có máy trong đơn</div>
+            <div class="invoice-line" id="invPayment">
+              Thanh toán: — | Thực thu: <span class="invoice-total">0 đ</span>
+            </div>
           </div>
         </div>
       </div>
-      <div class="table-responsive">
-        <table class="table table-striped align-middle">
-          <thead><tr><th>Mã đơn</th><th>Khách hàng</th><th>IMEI</th><th>Thanh toán</th><th>Thực thu</th></tr></thead>
-          <tbody id="orderHistoryList"></tbody>
-        </table>
+    </section>
+
+    <section id="tab-inventory" class="tab-panel">
+      <div class="card">
+        <div class="card-title">Nhập kho thiết bị mới theo số IMEI</div>
+        <div class="form-grid-4">
+          <div>
+            <label class="field-label" for="newImei">Số IMEI (10 - 20 chữ số)</label>
+            <input type="text" id="newImei" class="input-control" placeholder="VD: 356789012345099" />
+          </div>
+          <div>
+            <label class="field-label" for="newModel">Dòng điện thoại</label>
+            <select id="newModel" class="select-control">
+              <option value="iPhone 18 Pro Max 256GB|Apple|31500000|36990000|12">iPhone 18 Pro Max 256GB (36.990.000 đ)</option>
+              <option value="iPhone 18 Pro 256GB|Apple|26500000|30990000|12">iPhone 18 Pro 256GB (30.990.000 đ)</option>
+              <option value="iPhone 18 256GB|Apple|20500000|24490000|12">iPhone 18 256GB (24.490.000 đ)</option>
+              <option value="Samsung Galaxy S26 Ultra 256GB|Samsung|26800000|31990000|12">Samsung Galaxy S26 Ultra 256GB (31.990.000 đ)</option>
+              <option value="Samsung Galaxy Z Flip6 256GB|Samsung|20500000|23990000|12">Samsung Galaxy Z Flip6 256GB (23.990.000 đ)</option>
+              <option value="Xiaomi 15 Ultra 512GB|Xiaomi|19200000|22990000|18">Xiaomi 15 Ultra 512GB (22.990.000 đ)</option>
+              <option value="OPPO Find X8 Pro 256GB|OPPO|18500000|21990000|12">OPPO Find X8 Pro 256GB (21.990.000 đ)</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label" for="invStatusFilter">Lọc trạng thái kho</label>
+            <select id="invStatusFilter" class="select-control">
+              <option value="ALL">Tất cả trạng thái</option>
+              <option value="Sẵn sàng bán">Sẵn sàng bán</option>
+              <option value="Đã bán">Đã bán</option>
+              <option value="Đang bảo hành">Đang bảo hành</option>
+            </select>
+          </div>
+          <div style="display: flex; align-items: flex-end;">
+            <button type="button" class="btn-red" id="btnAddStock" style="width: 100%;">+ Lưu vào kho</button>
+          </div>
+        </div>
+        <div id="invAlertBox" class="alert-box alert-info" style="margin-bottom: 0;">
+          Mỗi máy trong kho được quản lý duy nhất theo số IMEI, tránh trùng lặp khi nhập hàng.
+        </div>
       </div>
-    </div>
-  </div>
+
+      <div class="card">
+        <div class="card-title">Danh sách thiết bị trong kho</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>IMEI</th>
+                <th>Sản phẩm</th>
+                <th>Hãng</th>
+                <th>Giá nhập</th>
+                <th>Giá bán</th>
+                <th>Trạng thái</th>
+                <th>Đổi trạng thái</th>
+              </tr>
+            </thead>
+            <tbody id="inventoryTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-warranty" class="tab-panel">
+      <div class="card">
+        <div class="card-title">Tra cứu và tiếp nhận bảo hành theo IMEI</div>
+        <div class="imei-entry-row">
+          <input type="text" id="warrantyImeiInput" class="input-control" placeholder="Nhập số IMEI để kiểm tra thông tin bảo hành..." />
+          <button type="button" class="btn-red" id="btnCheckWarranty">Tra cứu IMEI</button>
+        </div>
+        <div id="warrantyResultBox" class="alert-box alert-info">
+          Nhập số IMEI của máy đã bán để kiểm tra thời hạn bảo hành hoặc tiếp nhận phiếu bảo hành.
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Danh sách phiếu bảo hành đã tiếp nhận</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Mã phiếu</th>
+                <th>IMEI</th>
+                <th>Sản phẩm</th>
+                <th>Ngày tiếp nhận</th>
+                <th>Trạng thái</th>
+              </tr>
+            </thead>
+            <tbody id="warrantyListBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-report" class="tab-panel">
+      <div class="card">
+        <div class="card-title">Báo cáo doanh thu, giá vốn và lợi nhuận</div>
+        <div class="stats-grid" style="margin-bottom: 16px;">
+          <div class="stat-card">
+            <div class="stat-label">Tổng doanh thu</div>
+            <div class="stat-value red" id="repRevenue">0 đ</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Tổng giá vốn</div>
+            <div class="stat-value" id="repCost">0 đ</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Lợi nhuận ròng</div>
+            <div class="stat-value green" id="repProfit">0 đ</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Tổng số hóa đơn</div>
+            <div class="stat-value" id="repCount">0</div>
+          </div>
+        </div>
+
+        <div class="sub-heading">Lịch sử đơn hàng đã thanh toán</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Mã đơn</th>
+                <th>Thời gian</th>
+                <th>Khách hàng</th>
+                <th>Nhân viên</th>
+                <th>Thiết bị / IMEI</th>
+                <th>Thanh toán</th>
+                <th>Thực thu</th>
+              </tr>
+            </thead>
+            <tbody id="reportOrdersBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-staff" class="tab-panel">
+      <div class="card">
+        <div class="card-title">Thêm nhân viên cửa hàng</div>
+        <div class="form-grid-4">
+          <div>
+            <label class="field-label" for="newStaffName">Họ và tên</label>
+            <input type="text" id="newStaffName" class="input-control" placeholder="VD: Trần Minh Khoa" />
+          </div>
+          <div>
+            <label class="field-label" for="newStaffRole">Vai trò</label>
+            <select id="newStaffRole" class="select-control">
+              <option value="Bán hàng">Bán hàng</option>
+              <option value="Quản lý">Quản lý</option>
+              <option value="Kho">Kho</option>
+              <option value="Kỹ thuật bảo hành">Kỹ thuật bảo hành</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label" for="newStaffShift">Ca làm việc</label>
+            <select id="newStaffShift" class="select-control">
+              <option value="Ca sáng (07:30 - 15:30)">Ca sáng (07:30 - 15:30)</option>
+              <option value="Ca chiều (15:00 - 22:30)">Ca chiều (15:00 - 22:30)</option>
+              <option value="Toàn thời gian">Toàn thời gian</option>
+            </select>
+          </div>
+          <div style="display: flex; align-items: flex-end;">
+            <button type="button" class="btn-red" id="btnAddStaff" style="width: 100%;">+ Thêm nhân viên</button>
+          </div>
+        </div>
+        <div id="staffAlertBox" class="alert-box alert-info" style="margin-bottom: 0;">
+          Danh sách nhân viên đang làm việc tự động hiển thị ở mục Nhân viên phụ trách tại màn hình Bán hàng POS.
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Danh sách nhân viên hệ thống</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Mã NV</th>
+                <th>Họ và tên</th>
+                <th>Vai trò</th>
+                <th>Ca làm việc</th>
+                <th>Trạng thái</th>
+                <th>Đổi trạng thái</th>
+              </tr>
+            </thead>
+            <tbody id="staffTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
 
   <script>
-    const STORAGE_KEY = 'nhom6_phone_store_v3_cellphoneS';
+    const STORAGE_KEY = "phone_store_nhom6_v2";
 
-    const defaultCatalog = [
-      { name: 'iPhone 16 Pro Max 256GB', cost: 29500000, price: 34990000, months: 12 },
-      { name: 'iPhone 15 Pro Max 256GB', cost: 27000000, price: 31990000, months: 12 },
-      { name: 'iPhone 15 128GB', cost: 18000000, price: 21490000, months: 12 },
-      { name: 'Samsung Galaxy S24 Ultra 256GB', cost: 23500000, price: 28500000, months: 12 },
-      { name: 'Samsung Galaxy Z Flip6 256GB', cost: 19000000, price: 23990000, months: 12 },
-      { name: 'Xiaomi 14 5G 256GB', cost: 14500000, price: 17990000, months: 18 },
-      { name: 'OPPO Reno12 5G 256GB', cost: 9800000, price: 12490000, months: 12 }
-    ];
-
-    const defaultData = {
-      catalog: defaultCatalog,
+    const DEFAULT_STATE = {
       devices: [
-        { imei: '356789012345001', name: 'iPhone 16 Pro Max 256GB', cost: 29500000, price: 34990000, months: 12, status: 'SanSang', warrantyEnd: null, customer: null, serviceNote: '' },
-        { imei: '356789012345002', name: 'iPhone 15 Pro Max 256GB', cost: 27000000, price: 31990000, months: 12, status: 'SanSang', warrantyEnd: null, customer: null, serviceNote: '' },
-        { imei: '356789012345003', name: 'iPhone 15 128GB', cost: 18000000, price: 21490000, months: 12, status: 'SanSang', warrantyEnd: null, customer: null, serviceNote: '' },
-        { imei: '356789012345004', name: 'Samsung Galaxy S24 Ultra 256GB', cost: 23500000, price: 28500000, months: 12, status: 'SanSang', warrantyEnd: null, customer: null, serviceNote: '' },
-        { imei: '356789012345005', name: 'Samsung Galaxy Z Flip6 256GB', cost: 19000000, price: 23990000, months: 12, status: 'SanSang', warrantyEnd: null, customer: null, serviceNote: '' },
-        { imei: '356789012345006', name: 'Xiaomi 14 5G 256GB', cost: 14500000, price: 17990000, months: 18, status: 'SanSang', warrantyEnd: null, customer: null, serviceNote: '' },
-        { imei: '356789012345007', name: 'OPPO Reno12 5G 256GB', cost: 9800000, price: 12490000, months: 12, status: 'SanSang', warrantyEnd: null, customer: null, serviceNote: '' }
+        { imei: "356789012345001", name: "iPhone 18 Pro Max 256GB", brand: "Apple", cost: 31500000, price: 36990000, warranty: 12, status: "Sẵn sàng bán", soldAt: null, customer: null, phone: null, staff: null },
+        { imei: "356789012345002", name: "iPhone 18 Pro 256GB", brand: "Apple", cost: 26500000, price: 30990000, warranty: 12, status: "Sẵn sàng bán", soldAt: null, customer: null, phone: null, staff: null },
+        { imei: "356789012345003", name: "iPhone 18 256GB", brand: "Apple", cost: 20500000, price: 24490000, warranty: 12, status: "Sẵn sàng bán", soldAt: null, customer: null, phone: null, staff: null },
+        { imei: "356789012345004", name: "Samsung Galaxy S26 Ultra 256GB", brand: "Samsung", cost: 26800000, price: 31990000, warranty: 12, status: "Sẵn sàng bán", soldAt: null, customer: null, phone: null, staff: null },
+        { imei: "356789012345005", name: "Samsung Galaxy Z Flip6 256GB", brand: "Samsung", cost: 20500000, price: 23990000, warranty: 12, status: "Sẵn sàng bán", soldAt: null, customer: null, phone: null, staff: null },
+        { imei: "356789012345006", name: "Xiaomi 15 Ultra 512GB", brand: "Xiaomi", cost: 19200000, price: 22990000, warranty: 18, status: "Sẵn sàng bán", soldAt: null, customer: null, phone: null, staff: null },
+        { imei: "356789012345007", name: "OPPO Find X8 Pro 256GB", brand: "OPPO", cost: 18500000, price: 21990000, warranty: 12, status: "Sẵn sàng bán", soldAt: null, customer: null, phone: null, staff: null },
+        { imei: "356789012345008", name: "iPhone 18 Pro Max 512GB", brand: "Apple", cost: 35000000, price: 40990000, warranty: 12, status: "Sẵn sàng bán", soldAt: null, customer: null, phone: null, staff: null }
       ],
-      orders: []
+      cart: [],
+      orders: [],
+      warrantyTickets: [],
+      staff: [
+        { id: "NV01", name: "Chăm H Ban Mai", role: "Quản lý", shift: "Toàn thời gian", active: true },
+        { id: "NV02", name: "Lê Xuân Nhã", role: "Bán hàng", shift: "Ca sáng (07:30 - 15:30)", active: true },
+        { id: "NV03", name: "Trần Huỳnh Minh Đương", role: "Kho", shift: "Ca chiều (15:00 - 22:30)", active: true }
+      ],
+      lastInvoice: null
     };
 
-    let state = JSON.parse(localStorage.getItem(STORAGE_KEY)) || JSON.parse(JSON.stringify(defaultData));
-    if (!state.catalog || !state.catalog.length) {
-      state.catalog = JSON.parse(JSON.stringify(defaultCatalog));
+    function cloneDefault() {
+      return JSON.parse(JSON.stringify(DEFAULT_STATE));
     }
-    let cart = [];
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return cloneDefault();
+        const parsed = JSON.parse(raw);
+        return {
+          ...cloneDefault(),
+          ...parsed,
+          devices: Array.isArray(parsed.devices) && parsed.devices.length ? parsed.devices : cloneDefault().devices,
+          staff: Array.isArray(parsed.staff) && parsed.staff.length ? parsed.staff : cloneDefault().staff
+        };
+      } catch (e) {
+        return cloneDefault();
+      }
+    }
+
+    let state = loadState();
 
     function saveState() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     }
 
-    function fmt(n) {
-      return Number(n || 0).toLocaleString('vi-VN') + ' đ';
+    function formatVND(amount) {
+      return Number(amount || 0).toLocaleString("vi-VN") + " đ";
     }
 
-    function switchTab(tab) {
-      ['pos', 'stock', 'warranty', 'report'].forEach(t => {
-        document.getElementById('tab-' + t).classList.toggle('d-none', t !== tab);
-        document.getElementById('btn-' + t).classList.toggle('active', t === tab);
+    function setAlert(elId, message, type = "success") {
+      const el = document.getElementById(elId);
+      if (!el) return;
+      el.className = "alert-box alert-" + type;
+      el.textContent = message;
+    }
+
+    function renderStats() {
+      const availableCount = state.devices.filter((d) => d.status === "Sẵn sàng bán").length;
+      const totalRevenue = state.orders.reduce((sum, o) => sum + o.total, 0);
+      const totalCost = state.orders.reduce((sum, o) => sum + o.cost, 0);
+      const totalProfit = totalRevenue - totalCost;
+
+      document.getElementById("statAvailable").textContent = availableCount;
+      document.getElementById("statOrders").textContent = state.orders.length;
+      document.getElementById("statRevenue").textContent = formatVND(totalRevenue);
+      document.getElementById("statProfit").textContent = formatVND(totalProfit);
+
+      document.getElementById("repRevenue").textContent = formatVND(totalRevenue);
+      document.getElementById("repCost").textContent = formatVND(totalCost);
+      document.getElementById("repProfit").textContent = formatVND(totalProfit);
+      document.getElementById("repCount").textContent = state.orders.length;
+    }
+
+    function renderStaffSelect() {
+      const select = document.getElementById("staffSelect");
+      const currentVal = select.value;
+      const activeStaff = state.staff.filter((s) => s.active);
+      select.innerHTML = activeStaff
+        .map((s) => `<option value="${s.name}">${s.name} (${s.role})</option>`)
+        .join("");
+      if (currentVal && activeStaff.some((s) => s.name === currentVal)) {
+        select.value = currentVal;
+      }
+    }
+
+    function renderPosTable() {
+      const keyword = document.getElementById("posSearchInput").value.trim().toLowerCase();
+      const brand = document.getElementById("posBrandFilter").value;
+      const tbody = document.getElementById("posAvailableBody");
+
+      const list = state.devices.filter((d) => {
+        if (d.status !== "Sẵn sàng bán") return false;
+        const matchBrand = brand === "ALL" || d.brand === brand;
+        const matchText =
+          !keyword ||
+          d.imei.toLowerCase().includes(keyword) ||
+          d.name.toLowerCase().includes(keyword) ||
+          d.brand.toLowerCase().includes(keyword);
+        return matchBrand && matchText;
       });
-      renderAll();
-    }
 
-    function resetDemoData() {
-      if (!confirm('Khôi phục lại danh sách máy mẫu và xóa lịch sử đơn hàng đang lưu trên trình duyệt?')) return;
-      state = JSON.parse(JSON.stringify(defaultData));
-      cart = [];
-      saveState();
-      document.getElementById('lastReceiptBox').classList.add('d-none');
-      renderAll();
-      showAlert('Đã khôi phục dữ liệu mẫu ban đầu.', 'info');
-    }
-
-    function quickFill(imei) {
-      document.getElementById('imeiInput').value = imei;
-      addImeiToCart();
-    }
-
-    function showAlert(msg, type = 'warning') {
-      document.getElementById('posAlert').innerHTML =
-        `<div class="alert alert-${type} py-2 small">${msg}</div>`;
-    }
-
-    function addImeiToCart() {
-      const code = document.getElementById('imeiInput').value.trim();
-      document.getElementById('posAlert').innerHTML = '';
-      if (!code) return;
-      if (cart.some(item => item.imei === code)) {
-        return showAlert('Mã IMEI này đã có trong giỏ hàng.');
+      if (!list.length) {
+        tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;color:#6b7280;padding:16px;">Không tìm thấy thiết bị phù hợp.</td></tr>`;
+        return;
       }
-      const dev = state.devices.find(d => d.imei === code);
-      if (!dev) {
-        return showAlert('Không tìm thấy mã IMEI trong hệ thống.', 'danger');
-      }
-      if (dev.status !== 'SanSang') {
-        return showAlert(`IMEI ${code} hiện ở trạng thái "${dev.status}", không thể bán.`, 'danger');
-      }
-      cart.push(dev);
-      document.getElementById('imeiInput').value = '';
-      renderCart();
-    }
 
-    function removeFromCart(imei) {
-      cart = cart.filter(i => i.imei !== imei);
-      renderCart();
+      tbody.innerHTML = list
+        .map((item) => {
+          const inCart = state.cart.some((c) => c.imei === item.imei);
+          return `
+            <tr>
+              <td><strong>${item.imei}</strong></td>
+              <td>${item.name}<span class="badge badge-brand">${item.brand}</span></td>
+              <td class="price-text">${formatVND(item.price)}</td>
+              <td>${item.warranty}T</td>
+              <td>
+                <button type="button" class="btn-choose" ${inCart ? "disabled" : ""} onclick="addImeiToCartByCode('${item.imei}')">
+                  ${inCart ? "Đã chọn" : "Chọn"}
+                </button>
+              </td>
+            </tr>
+          `;
+        })
+        .join("");
     }
 
     function renderCart() {
-      const ul = document.getElementById('cartItems');
-      ul.innerHTML = cart.length ? '' : '<li class="list-group-item text-muted small">Chưa có thiết bị nào được chọn</li>';
-      let sub = 0;
-      cart.forEach(item => {
-        sub += item.price;
-        ul.innerHTML += `
-          <li class="list-group-item d-flex justify-content-between align-items-center">
-            <div>
-              <div class="fw-semibold small">${item.name}</div>
-              <div class="text-muted imei-badge" style="font-size: 0.8rem;">IMEI: ${item.imei} • BH ${item.months}T</div>
-            </div>
-            <div class="text-end">
-              <div class="fw-semibold small text-primary">${fmt(item.price)}</div>
-              <button class="btn btn-sm btn-link text-danger p-0 small" style="text-decoration:none;" onclick="removeFromCart('${item.imei}')">Xóa</button>
-            </div>
-          </li>`;
-      });
+      const box = document.getElementById("cartItemsBox");
+      const discount = Math.max(0, Number(document.getElementById("discountInput").value) || 0);
 
-      const discount = Math.max(0, Number(document.getElementById('discountInput').value || 0));
-      const total = Math.max(0, sub - discount);
-      document.getElementById('totalDisplay').innerText = fmt(total);
-
-      const method = document.getElementById('payMethod').value;
-      const qrBox = document.getElementById('qrBox');
-      if (method === 'VietQR' && total > 0) {
-        qrBox.classList.remove('d-none');
-        const info = encodeURIComponent('POS PHONE STORE');
-        document.getElementById('qrImg').src =
-          `https://img.vietqr.io/image/MB-0123456789-compact2.png?amount=${total}&addInfo=${info}`;
-      } else {
-        qrBox.classList.add('d-none');
-      }
-    }
-
-    function checkoutOrder() {
-      if (!cart.length) return showAlert('Giỏ hàng đang trống.');
-      const phone = document.getElementById('custPhone').value.trim() || 'Khách lẻ';
-      const name = document.getElementById('custName').value.trim() || 'Khách vãng lai';
-      const discount = Math.max(0, Number(document.getElementById('discountInput').value || 0));
-      const method = document.getElementById('payMethod').value;
-
-      const sub = cart.reduce((s, d) => s + d.price, 0);
-      const cost = cart.reduce((s, d) => s + d.cost, 0);
-      const total = Math.max(0, sub - discount);
-      const orderId = 'DH' + Date.now().toString().slice(-6);
-      const soldItems = [...cart];
-
-      const now = new Date();
-      soldItems.forEach(item => {
-        const target = state.devices.find(d => d.imei === item.imei);
-        const endDate = new Date(now);
-        endDate.setMonth(endDate.getMonth() + (target.months || 12));
-        target.status = 'DaBan';
-        target.warrantyEnd = endDate.toISOString().slice(0, 10);
-        target.customer = `${name} (${phone})`;
-      });
-
-      state.orders.unshift({
-        id: orderId,
-        customer: `${name} (${phone})`,
-        imeis: soldItems.map(c => c.imei).join(', '),
-        method,
-        total,
-        cost,
-        profit: total - cost
-      });
-
-      cart = [];
-      document.getElementById('custPhone').value = '';
-      document.getElementById('custName').value = '';
-      document.getElementById('discountInput').value = 0;
-      saveState();
-      renderAll();
-      showAlert('Thanh toán thành công! Đã kích hoạt bảo hành điện tử cho IMEI.', 'success');
-
-      const receipt = document.getElementById('lastReceiptBox');
-      receipt.classList.remove('d-none');
-      receipt.innerHTML = `
-        <div class="d-flex justify-content-between align-items-center mb-2">
-          <strong>HÓA ĐƠN BÁN HÀNG — ${orderId}</strong>
-          <button type="button" class="btn btn-sm btn-outline-primary no-print" onclick="window.print()">In phiếu</button>
-        </div>
-        <div>Khách hàng: <strong>${name} (${phone})</strong></div>
-        <div>Thiết bị: ${soldItems.map(i => `${i.name} [${i.imei}]`).join('; ')}</div>
-        <div>Thanh toán: ${method} | Thực thu: <strong class="text-danger">${fmt(total)}</strong></div>
-      `;
-    }
-
-    function renderCatalogSelect() {
-      const sel = document.getElementById('newProdSelect');
-      sel.innerHTML = state.catalog.map(p =>
-        `<option value="${p.name}|${p.cost}|${p.price}|${p.months}">${p.name} (${Number(p.price).toLocaleString('vi-VN')}đ - BH ${p.months}T)</option>`
-      ).join('');
-    }
-
-    function addProductCatalog() {
-      const name = document.getElementById('catNameInput').value.trim();
-      const cost = Number(document.getElementById('catCostInput').value);
-      const price = Number(document.getElementById('catPriceInput').value);
-      const months = Number(document.getElementById('catMonthsInput').value) || 12;
-
-      if (!name) return alert('Vui lòng nhập tên sản phẩm.');
-      if (!cost || cost <= 0 || !price || price <= 0) return alert('Vui lòng nhập giá vốn và giá bán hợp lệ.');
-
-      state.catalog.unshift({ name, cost, price, months });
-      document.getElementById('catNameInput').value = '';
-      document.getElementById('catCostInput').value = '';
-      document.getElementById('catPriceInput').value = '';
-      saveState();
-      renderCatalogSelect();
-      alert(`Đã thêm dòng "${name}" vào danh sách chọn nhập kho.`);
-    }
-
-    function addNewImei() {
-      const val = document.getElementById('newProdSelect').value;
-      if (!val) return alert('Vui lòng chọn sản phẩm');
-      const [name, cost, price, months] = val.split('|');
-      const imei = document.getElementById('newImeiInput').value.trim();
-      if (!/^\d{15}$/.test(imei)) {
-        return alert('Mã IMEI phải gồm đúng 15 chữ số.');
-      }
-      if (state.devices.some(d => d.imei === imei)) {
-        return alert('Mã IMEI này đã tồn tại trong hệ thống.');
-      }
-      state.devices.unshift({
-        imei, name,
-        cost: Number(cost), price: Number(price), months: Number(months),
-        status: 'SanSang', warrantyEnd: null, customer: null, serviceNote: ''
-      });
-      document.getElementById('newImeiInput').value = '';
-      saveState();
-      renderAll();
-    }
-
-    function updateServiceStatus(imei, nextStatus) {
-      const noteInput = document.getElementById('note-' + imei);
-      const dev = state.devices.find(d => d.imei === imei);
-      if (!dev) return;
-      dev.status = nextStatus;
-      if (noteInput) dev.serviceNote = noteInput.value.trim();
-      saveState();
-      renderAll();
-      searchWarranty();
-    }
-
-    function renderWarrantyCards(matches) {
-      const box = document.getElementById('warrantyResult');
-      if (!matches.length) {
-        box.innerHTML = '<div class="alert alert-secondary small py-2 mt-2">Không tìm thấy thiết bị phù hợp.</div>';
+      if (!state.cart.length) {
+        box.innerHTML = `<div style="color:#6b7280;font-size:13px;padding:6px 2px;">Chưa có thiết bị nào được chọn</div>`;
+        document.getElementById("cartTotalDisplay").textContent = formatVND(0);
         return;
       }
-      const today = new Date().toISOString().slice(0, 10);
-      box.innerHTML = matches.map(d => {
-        const active = d.warrantyEnd && d.warrantyEnd >= today;
-        const cardStyle = d.status === 'DangBaoHanh'
-          ? 'border-info bg-info-subtle'
-          : (active ? 'border-success bg-success-subtle' : 'border-warning bg-warning-subtle');
 
-        return `
-          <div class="border rounded p-3 mb-3 mt-2 small ${cardStyle}">
-            <div class="fw-bold">${d.name} — <span class="imei-badge">${d.imei}</span></div>
-            <div>Khách hàng: ${d.customer || 'Chưa xuất bán'}</div>
-            <div class="fw-semibold mt-1">
-              Trạng thái: ${d.status} | Hạn bảo hành: ${d.warrantyEnd || 'Chưa kích hoạt'}
-              ${active ? '<span class="badge bg-success ms-2">Còn hạn bảo hành</span>' : ''}
+      box.innerHTML = state.cart
+        .map(
+          (item) => `
+          <div class="cart-item">
+            <div>
+              <strong>${item.name}</strong><br />
+              <span style="color:#6b7280;font-size:12px;">IMEI: ${item.imei} — BH ${item.warranty}T</span>
             </div>
-            <div class="mt-2">
-              <label class="form-label mb-1 fw-semibold">Ghi chú tiếp nhận / sửa chữa:</label>
-              <input id="note-${d.imei}" type="text" class="form-control form-control-sm mb-2" value="${d.serviceNote || ''}" placeholder="VD: Lỗi mic, đang kiểm tra tại trung tâm..." />
-              <div class="d-flex gap-2 flex-wrap">
-                <button type="button" class="btn btn-sm btn-primary" onclick="updateServiceStatus('${d.imei}', 'DangBaoHanh')">Tiếp nhận bảo hành</button>
-                <button type="button" class="btn btn-sm btn-success" onclick="updateServiceStatus('${d.imei}', 'DaBan')">Hoàn tất trả máy</button>
-              </div>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <span class="price-text">${formatVND(item.price)}</span>
+              <button type="button" class="btn-remove" onclick="removeFromCart('${item.imei}')">Xóa</button>
             </div>
-          </div>`;
-      }).join('');
+          </div>
+        `
+        )
+        .join("");
+
+      const rawTotal = state.cart.reduce((sum, i) => sum + i.price, 0);
+      const finalTotal = Math.max(0, rawTotal - discount);
+      document.getElementById("cartTotalDisplay").textContent = formatVND(finalTotal);
     }
 
-    function searchWarranty() {
-      const q = document.getElementById('searchWarrantyInput').value.trim().toLowerCase();
-      if (!q) return;
-      const matches = state.devices.filter(d =>
-        d.imei.toLowerCase().includes(q) || (d.customer && d.customer.toLowerCase().includes(q))
-      );
-      renderWarrantyCards(matches);
+    function renderInvoice() {
+      const inv = state.lastInvoice;
+      if (!inv) {
+        document.getElementById("invCode").textContent = "Hóa đơn bán hàng — Chưa có đơn mới";
+        document.getElementById("invCustomer").textContent = "Khách hàng: Chưa chọn";
+        document.getElementById("invStaff").textContent = "Nhân viên: Chưa chọn";
+        document.getElementById("invDevices").textContent = "Thiết bị: Chưa có máy trong đơn";
+        document.getElementById("invPayment").innerHTML = `Thanh toán: — | Thực thu: <span class="invoice-total">0 đ</span>`;
+        return;
+      }
+
+      document.getElementById("invCode").textContent = `Hóa đơn bán hàng — ${inv.code}`;
+      document.getElementById("invCustomer").textContent = `Khách hàng: ${inv.customer}${inv.phone ? " (" + inv.phone + ")" : ""}`;
+      document.getElementById("invStaff").textContent = `Nhân viên: ${inv.staff}`;
+      document.getElementById("invDevices").textContent = `Thiết bị: ${inv.items.map((i) => `${i.name} [${i.imei}]`).join(", ")}`;
+      document.getElementById("invPayment").innerHTML = `Thanh toán: ${inv.method} | Thực thu: <span class="invoice-total">${formatVND(inv.total)}</span>`;
     }
 
-    function showAllSoldWarranty() {
-      const matches = state.devices.filter(d => d.status !== 'SanSang');
-      renderWarrantyCards(matches);
+    function renderInventoryTable() {
+      const filterStatus = document.getElementById("invStatusFilter").value;
+      const tbody = document.getElementById("inventoryTableBody");
+      const list = state.devices.filter((d) => filterStatus === "ALL" || d.status === filterStatus);
+
+      tbody.innerHTML = list
+        .map((d) => {
+          let badgeClass = "badge-ready";
+          if (d.status === "Đã bán") badgeClass = "badge-sold";
+          if (d.status === "Đang bảo hành") badgeClass = "badge-warranty";
+
+          return `
+            <tr>
+              <td><strong>${d.imei}</strong></td>
+              <td>${d.name}</td>
+              <td>${d.brand}</td>
+              <td>${formatVND(d.cost)}</td>
+              <td class="price-text">${formatVND(d.price)}</td>
+              <td><span class="badge ${badgeClass}">${d.status}</span></td>
+              <td>
+                <select class="select-control" style="padding:5px 8px;font-size:12.5px;" onchange="changeDeviceStatus('${d.imei}', this.value)">
+                  <option value="Sẵn sàng bán" ${d.status === "Sẵn sàng bán" ? "selected" : ""}>Sẵn sàng bán</option>
+                  <option value="Đã bán" ${d.status === "Đã bán" ? "selected" : ""}>Đã bán</option>
+                  <option value="Đang bảo hành" ${d.status === "Đang bảo hành" ? "selected" : ""}>Đang bảo hành</option>
+                </select>
+              </td>
+            </tr>
+          `;
+        })
+        .join("");
     }
 
-    function renderAvailableList() {
-      const kw = (document.getElementById('posFilterInput')?.value || '').trim().toLowerCase();
-      const brand = document.getElementById('posBrandFilter')?.value || 'ALL';
+    function renderWarrantyList() {
+      const tbody = document.getElementById("warrantyListBody");
+      if (!state.warrantyTickets.length) {
+        tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;color:#6b7280;padding:14px;">Chưa có phiếu bảo hành nào được tiếp nhận.</td></tr>`;
+        return;
+      }
 
-      const filtered = state.devices.filter(d => {
-        if (d.status !== 'SanSang') return false;
-        const matchKw = !kw || d.name.toLowerCase().includes(kw) || d.imei.toLowerCase().includes(kw);
-        const matchBrand = brand === 'ALL' || d.name.toLowerCase().includes(brand.toLowerCase());
-        return matchKw && matchBrand;
-      });
+      tbody.innerHTML = state.warrantyTickets
+        .map(
+          (w) => `
+          <tr>
+            <td><strong>${w.id}</strong></td>
+            <td>${w.imei}</td>
+            <td>${w.name}</td>
+            <td>${w.date}</td>
+            <td><span class="badge badge-warranty">${w.status}</span></td>
+          </tr>
+        `
+        )
+        .join("");
+    }
 
-      const avail = document.getElementById('availableList');
-      avail.innerHTML = filtered.map(d => `
-        <tr>
-          <td class="imei-badge">${d.imei}</td>
-          <td class="small">${d.name}</td>
-          <td class="fw-semibold text-primary">${fmt(d.price)}</td>
-          <td>${d.months}T</td>
-          <td><button class="btn btn-sm btn-outline-primary text-uppercase" style="font-size:0.75rem;" onclick="quickFill('${d.imei}')">Chọn</button></td>
-        </tr>`).join('') || '<tr><td colspan="5" class="text-muted text-center small">Không có máy phù hợp</td></tr>';
+    function renderReportOrders() {
+      const tbody = document.getElementById("reportOrdersBody");
+      if (!state.orders.length) {
+        tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;color:#6b7280;padding:14px;">Chưa có đơn hàng nào được thanh toán.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = state.orders
+        .map(
+          (o) => `
+          <tr>
+            <td><strong>${o.code}</strong></td>
+            <td>${o.time}</td>
+            <td>${o.customer}</td>
+            <td>${o.staff}</td>
+            <td>${o.items.map((i) => `${i.name} [${i.imei}]`).join(", ")}</td>
+            <td>${o.method}</td>
+            <td class="price-text">${formatVND(o.total)}</td>
+          </tr>
+        `
+        )
+        .join("");
+    }
+
+    function renderStaffTable() {
+      const tbody = document.getElementById("staffTableBody");
+      tbody.innerHTML = state.staff
+        .map(
+          (s, idx) => `
+          <tr>
+            <td><strong>${s.id}</strong></td>
+            <td>${s.name}</td>
+            <td>${s.role}</td>
+            <td>${s.shift}</td>
+            <td><span class="badge ${s.active ? "badge-ready" : "badge-sold"}">${s.active ? "Đang làm việc" : "Tạm nghỉ"}</span></td>
+            <td><button type="button" class="btn-choose" onclick="toggleStaffActive(${idx})">${s.active ? "Đánh dấu nghỉ" : "Kích hoạt lại"}</button></td>
+          </tr>
+        `
+        )
+        .join("");
     }
 
     function renderAll() {
-      renderCatalogSelect();
-      renderAvailableList();
+      renderStaffSelect();
+      renderStats();
+      renderPosTable();
+      renderCart();
+      renderInvoice();
+      renderInventoryTable();
+      renderWarrantyList();
+      renderReportOrders();
+      renderStaffTable();
+    }
 
-      document.getElementById('allImeiList').innerHTML = state.devices.map(d => {
-        const badgeClass = d.status === 'SanSang' ? 'bg-primary' : (d.status === 'DangBaoHanh' ? 'bg-info text-dark' : 'bg-success');
-        return `
-          <tr>
-            <td class="imei-badge">${d.imei}</td>
-            <td class="small">${d.name}</td>
-            <td class="fw-semibold text-primary">${fmt(d.price)}</td>
-            <td><span class="badge ${badgeClass} small text-uppercase">${d.status}</span></td>
-            <td class="small">${d.warrantyEnd || '-'}</td>
-          </tr>`;
-      }).join('');
+    function addImeiToCartByCode(imeiCode) {
+      const cleanImei = (imeiCode || "").trim();
+      if (!cleanImei) {
+        setAlert("posAlertBox", "Vui lòng nhập hoặc chọn số IMEI trước khi thêm.", "error");
+        return;
+      }
 
-      const rev = state.orders.reduce((s, o) => s + o.total, 0);
-      const cost = state.orders.reduce((s, o) => s + o.cost, 0);
-      const prof = state.orders.reduce((s, o) => s + o.profit, 0);
-      document.getElementById('repRevenue').innerText = fmt(rev);
-      document.getElementById('repCost').innerText = fmt(cost);
-      document.getElementById('repProfit').innerText = fmt(prof);
+      const device = state.devices.find((d) => d.imei === cleanImei);
+      if (!device) {
+        setAlert("posAlertBox", `Không tìm thấy số IMEI ${cleanImei} trong hệ thống.`, "error");
+        return;
+      }
 
-      document.getElementById('orderHistoryList').innerHTML = state.orders.map(o => `
-        <tr>
-          <td class="fw-semibold small">${o.id}</td>
-          <td class="small">${o.customer}</td>
-          <td class="imei-badge small">${o.imeis}</td>
-          <td class="small text-uppercase">${o.method}</td>
-          <td class="fw-bold text-success small">${fmt(o.total)}</td>
-        </tr>`).join('') || '<tr><td colspan="5" class="text-muted text-center small">Chưa có đơn hàng nào</td></tr>';
+      if (device.status !== "Sẵn sàng bán") {
+        setAlert("posAlertBox", `Máy IMEI ${cleanImei} đang ở trạng thái "${device.status}", không thể bán.`, "error");
+        return;
+      }
 
+      if (state.cart.some((c) => c.imei === cleanImei)) {
+        setAlert("posAlertBox", `IMEI ${cleanImei} đã có trong giỏ hàng.`, "error");
+        return;
+      }
+
+      state.cart.push({ ...device });
+      document.getElementById("posImeiInput").value = "";
+      setAlert("posAlertBox", `Đã thêm ${device.name} (IMEI: ${cleanImei}) vào giỏ hàng.`, "success");
+      saveState();
+      renderPosTable();
       renderCart();
     }
 
-    switchTab('pos');
+    function removeFromCart(imeiCode) {
+      state.cart = state.cart.filter((c) => c.imei !== imeiCode);
+      saveState();
+      renderPosTable();
+      renderCart();
+    }
+
+    function changeDeviceStatus(imeiCode, newStatus) {
+      const dev = state.devices.find((d) => d.imei === imeiCode);
+      if (!dev) return;
+      dev.status = newStatus;
+      state.cart = state.cart.filter((c) => c.imei !== imeiCode);
+      saveState();
+      renderStats();
+      renderPosTable();
+      renderCart();
+      renderInventoryTable();
+      setAlert("invAlertBox", `Đã cập nhật trạng thái IMEI ${imeiCode} thành "${newStatus}".`, "success");
+    }
+
+    function toggleStaffActive(index) {
+      const member = state.staff[index];
+      if (!member) return;
+      member.active = !member.active;
+      saveState();
+      renderStaffSelect();
+      renderStaffTable();
+      setAlert("staffAlertBox", `Đã cập nhật trạng thái của ${member.name} thành "${member.active ? "Đang làm việc" : "Tạm nghỉ"}".`, "success");
+    }
+
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = btn.getAttribute("data-tab");
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        document.querySelectorAll(".tab-panel").forEach((panel) => panel.classList.remove("active"));
+        document.getElementById(`tab-${target}`).classList.add("active");
+      });
+    });
+
+    document.querySelectorAll("[data-quick-imei]").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        const code = chip.getAttribute("data-quick-imei");
+        document.getElementById("posImeiInput").value = code;
+        addImeiToCartByCode(code);
+      });
+    });
+
+    document.getElementById("btnAddImeiToCart").addEventListener("click", () => {
+      addImeiToCartByCode(document.getElementById("posImeiInput").value);
+    });
+
+    document.getElementById("posImeiInput").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") addImeiToCartByCode(e.target.value);
+    });
+
+    document.getElementById("posSearchInput").addEventListener("input", renderPosTable);
+    document.getElementById("posBrandFilter").addEventListener("change", renderPosTable);
+    document.getElementById("discountInput").addEventListener("input", renderCart);
+
+    document.getElementById("btnCheckout").addEventListener("click", () => {
+      if (!state.cart.length) {
+        setAlert("posAlertBox", "Vui lòng chọn ít nhất một thiết bị trước khi thanh toán.", "error");
+        return;
+      }
+
+      const customer = document.getElementById("customerName").value.trim() || "Khách vãng lai";
+      const phone = document.getElementById("customerPhone").value.trim();
+      const staff = document.getElementById("staffSelect").value || "Nhân viên quầy";
+      const method = document.getElementById("paymentMethod").value;
+      const discount = Math.max(0, Number(document.getElementById("discountInput").value) || 0);
+
+      const rawTotal = state.cart.reduce((sum, i) => sum + i.price, 0);
+      const totalCost = state.cart.reduce((sum, i) => sum + i.cost, 0);
+      const finalTotal = Math.max(0, rawTotal - discount);
+      const now = new Date();
+      const code = "DH" + String(Math.floor(100000 + Math.random() * 900000));
+
+      state.cart.forEach((cartItem) => {
+        const dev = state.devices.find((d) => d.imei === cartItem.imei);
+        if (dev) {
+          dev.status = "Đã bán";
+          dev.soldAt = now.toISOString();
+          dev.customer = customer;
+          dev.phone = phone;
+          dev.staff = staff;
+        }
+      });
+
+      const order = {
+        code,
+        time: now.toLocaleString("vi-VN"),
+        customer,
+        phone,
+        staff,
+        method,
+        items: [...state.cart],
+        total: finalTotal,
+        cost: totalCost
+      };
+
+      state.orders.unshift(order);
+      state.lastInvoice = order;
+      state.cart = [];
+      document.getElementById("discountInput").value = "0";
+      document.getElementById("customerName").value = "";
+      document.getElementById("customerPhone").value = "";
+
+      saveState();
+      renderAll();
+      setAlert("posAlertBox", `Thanh toán thành công đơn ${code}! Đã kích hoạt bảo hành điện tử và cập nhật báo cáo.`, "success");
+    });
+
+    document.getElementById("btnPrintInvoice").addEventListener("click", () => {
+      window.print();
+    });
+
+    document.getElementById("btnAddStock").addEventListener("click", () => {
+      const imei = document.getElementById("newImei").value.trim();
+      if (!/^\d{10,20}$/.test(imei)) {
+        setAlert("invAlertBox", "Số IMEI nên gồm 10 đến 20 chữ số.", "error");
+        return;
+      }
+
+      if (state.devices.some((d) => d.imei === imei)) {
+        setAlert("invAlertBox", `Số IMEI ${imei} đã tồn tại trong hệ thống, không thể nhập trùng.`, "error");
+        return;
+      }
+
+      const [name, brand, cost, price, warranty] = document.getElementById("newModel").value.split("|");
+      state.devices.unshift({
+        imei,
+        name,
+        brand,
+        cost: Number(cost),
+        price: Number(price),
+        warranty: Number(warranty),
+        status: "Sẵn sàng bán",
+        soldAt: null,
+        customer: null,
+        phone: null,
+        staff: null
+      });
+
+      document.getElementById("newImei").value = "";
+      saveState();
+      renderAll();
+      setAlert("invAlertBox", `Đã nhập kho thành công ${name} (IMEI: ${imei}).`, "success");
+    });
+
+    document.getElementById("invStatusFilter").addEventListener("change", renderInventoryTable);
+
+    document.getElementById("btnCheckWarranty").addEventListener("click", () => {
+      const code = document.getElementById("warrantyImeiInput").value.trim();
+      if (!code) {
+        setAlert("warrantyResultBox", "Vui lòng nhập số IMEI cần tra cứu.", "error");
+        return;
+      }
+
+      const dev = state.devices.find((d) => d.imei === code);
+      if (!dev) {
+        setAlert("warrantyResultBox", `Không tìm thấy thiết bị có số IMEI ${code}.`, "error");
+        return;
+      }
+
+      const soldDate = dev.soldAt ? new Date(dev.soldAt) : new Date();
+      const expireDate = new Date(soldDate);
+      expireDate.setMonth(expireDate.getMonth() + Number(dev.warranty || 12));
+
+      const existsTicket = state.warrantyTickets.some((w) => w.imei === code && w.status === "Đang xử lý");
+      if (dev.status === "Đã bán" && !existsTicket) {
+        state.warrantyTickets.unshift({
+          id: "BH" + String(Math.floor(1000 + Math.random() * 9000)),
+          imei: dev.imei,
+          name: dev.name,
+          date: new Date().toLocaleDateString("vi-VN"),
+          status: "Đang xử lý"
+        });
+        saveState();
+        renderWarrantyList();
+      }
+
+      setAlert(
+        "warrantyResultBox",
+        `IMEI ${dev.imei} | ${dev.name} (${dev.brand}) | Trạng thái: ${dev.status} | Khách hàng: ${dev.customer || "Chưa bán"} | Hạn bảo hành đến: ${expireDate.toLocaleDateString("vi-VN")}.`,
+        "success"
+      );
+    });
+
+    document.getElementById("btnAddStaff").addEventListener("click", () => {
+      const name = document.getElementById("newStaffName").value.trim();
+      const role = document.getElementById("newStaffRole").value;
+      const shift = document.getElementById("newStaffShift").value;
+
+      if (!name) {
+        setAlert("staffAlertBox", "Vui lòng nhập họ và tên nhân viên.", "error");
+        return;
+      }
+
+      const nextId = "NV" + String(state.staff.length + 1).padStart(2, "0");
+      state.staff.push({ id: nextId, name, role, shift, active: true });
+      document.getElementById("newStaffName").value = "";
+      saveState();
+      renderStaffSelect();
+      renderStaffTable();
+      setAlert("staffAlertBox", `Đã thêm nhân viên ${name} (${nextId} - ${role}).`, "success");
+    });
+
+    document.getElementById("btnResetData").addEventListener("click", () => {
+      state = cloneDefault();
+      saveState();
+      renderAll();
+      setAlert("posAlertBox", "Đã khôi phục dữ liệu mẫu mặc định.", "info");
+    });
+
+    renderAll();
   </script>
 </body>
 </html>
